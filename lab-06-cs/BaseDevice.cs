@@ -52,5 +52,6 @@ namespace SmartHome
             IsOn = false;
             Console.WriteLine($"  Устройство '{Name}' сломалось!");
         }
+        public override string ToString() => Describe();
     }
 }
