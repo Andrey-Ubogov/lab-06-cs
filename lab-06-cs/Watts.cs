@@ -34,4 +34,13 @@ namespace SmartHome
         // Вывод: в C# вместо operator<< переопределяют ToString()
         public override string ToString() => $"{Value} Вт";
     }
+    public static class WattsExtensions
+    {
+        public static Watts TotalPower(ReadOnlySpan<Watts> amounts)
+        {
+            var sum = new Watts(0);
+            foreach (var w in amounts) sum += w;
+            return sum;
+        }
+    }
 }
